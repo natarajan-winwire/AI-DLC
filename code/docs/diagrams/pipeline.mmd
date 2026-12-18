@@ -1,0 +1,33 @@
+flowchart TB
+  subgraph Sources
+    S1[Medicare Part D]
+    S2[Medicaid]
+    S3[TRICARE]
+    S4[PBM Commercial]
+    S5[BRG 340B]
+  end
+  S1 --> RAW
+  S2 --> RAW
+  S3 --> RAW
+  S4 --> RAW
+  S5 --> RAW
+  RAW[Raw S3 bucket] --> FIV[Fivetran]
+  FIV --> STG[Staging S3 Parquet]
+  STG --> PRE[Pre-Bronze Spectrum ext_comm_mkt_acs_raw]
+  subgraph Redshift
+    PRE --> BRZ[mkt_acs_bronze]
+    BRZ --> SLV[mkt_acs_silver per-source enrichment]
+    SLV --> GLD[mkt_acs_gold unified_utilization]
+  end
+  REF[Reference data: product, customer master, NPI parent, HRSA, rule engine] --> SLV
+  DBT[dbt] -.-> BRZ
+  DBT -.-> SLV
+  DBT -.-> GLD
+  SODA[Soda checks] -.-> BRZ
+  SODA -.-> SLV
+  SODA -.-> GLD
+  MWAA[MWAA Airflow] -.-> FIV
+  MWAA -.-> DBT
+  MWAA -.-> SODA
+  GLD --> TAB[Tableau]
+  GLD --> CEN[Census] --> SF[Salesforce]
