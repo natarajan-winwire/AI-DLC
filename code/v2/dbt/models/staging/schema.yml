@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_medicare
+    columns:
+      - name: claim_source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['MEDICARE']
+      - name: rx_number_h
+        tests: [not_null]
+      - name: ndc
+        tests: [not_null]
+  - name: stg_medicaid
+    columns:
+      - name: claim_source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['MEDICAID']
+      - name: rx_number_h
+        tests: [not_null]
+      - name: ndc
+        tests: [not_null]
+  - name: stg_tricare
+    columns:
+      - name: claim_source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['TRICARE']
+      - name: rx_number_h
+        tests: [not_null]
+      - name: ndc
+        tests: [not_null]
+  - name: stg_pbm
+    columns:
+      - name: claim_source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['PBM']
+      - name: rx_number_h
+        tests: [not_null]
+      - name: ndc
+        tests: [not_null]
+  - name: stg_brg
+    columns:
+      - name: claim_source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['BRG']
+      - name: rx_number_h
+        tests: [not_null]
+      - name: ndc
+        tests: [not_null]
