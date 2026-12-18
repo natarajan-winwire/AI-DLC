@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: enr_medicare
+    columns: &key_cols
+      - name: unique_key
+        tests: [not_null, unique]
+      - name: match_key
+        tests: [not_null]
+  - name: enr_medicaid
+    columns: *key_cols
+  - name: enr_tricare
+    columns: *key_cols
+  - name: enr_pbm
+    columns: *key_cols
+  - name: enr_brg
+    columns: *key_cols
