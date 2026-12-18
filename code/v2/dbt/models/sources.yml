@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: ext_comm_mkt_acs_raw
+    description: Spectrum external tables holding the raw claim files, read in place.
+    schema: ext_comm_mkt_acs_raw
+    tables:
+      - name: medicare
+      - name: medicaid
+      - name: tricare
+      - name: pbm
+      - name: brg
