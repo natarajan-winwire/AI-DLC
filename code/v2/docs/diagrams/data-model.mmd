@@ -1,0 +1,10 @@
+flowchart LR
+  A[Medicare enriched] --> U[unified_utilization UNION ALL]
+  B[Medicaid enriched] --> U
+  C[TRICARE enriched] --> U
+  D[PBM enriched] --> U
+  E[BRG enriched] --> U
+  U --> K1[Unique Key per row]
+  U --> K2[Utilization Match Key]
+  U --> F1[is_source_match flags]
+  U --> F2[Potential Dispute and Claim Match Status]

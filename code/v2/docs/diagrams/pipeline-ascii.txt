@@ -1,0 +1,42 @@
+Sources (SFTP / AppFlow / API / email)
+ Medicare | Medicaid | TRICARE | PBM | BRG
+                     |
+                     v
+              +-------------+
+              | Raw S3      |
+              +-------------+
+                     |
+                     v
+              +-------------+
+              | Fivetran    |
+              +-------------+
+                     |
+                     v
+              +-------------+
+              | Staging S3  |
+              | (Parquet)   |
+              +-------------+
+                     |
+                     v
+              +-------------+
+              | Pre-Bronze  |
+              | (Spectrum)  |
+              +-------------+
+                     |
+                     v
+ +------------ Redshift ------------+
+ |  Bronze --> Silver --> Gold      |
+ |  (per-source enrich, UNION ALL   |
+ |   only in Gold)                  |
+ +----------------------------------+
+        |                    |
+        v                    v
+   +---------+        +----------+
+   | Tableau |        | Census   |
+   +---------+        +----------+
+                            |
+                            v
+                       Salesforce
+
+ dbt: builds all layers   Soda: checks Bronze/Silver/Gold
+ MWAA: orchestrates ingest, dbt, Soda
