@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: gold_ma_consolidated_utilization
+    columns:
+      - name: unique_key
+        tests: [not_null, unique]
+      - name: match_key
+        tests: [not_null]
+      - name: claim_source
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['MEDICARE', 'MEDICAID', 'TRICARE', 'PBM', 'BRG']
+      - name: dispute_flag
+        tests: [not_null]
+      - name: claim_status
+        tests:
+          - accepted_values:
+              values: ['DISPUTED', 'MATCHED', 'UNMATCHED']
