@@ -8,7 +8,7 @@
 - No credentials in code: connections use environment variables.
 
 ## Steps
-- [ ] **Step 1 - dbt foundation.** dbt_project.yml, profiles.yml.example, sources.yml, the three macros (unique key, match key, match flag), the five staging models and staging schema.yml, requirements.txt.
+- [x] **Step 1 - dbt foundation.** dbt_project.yml, profiles.yml.example, sources.yml, the three macros (unique key, match key, match flag), the five staging models and staging schema.yml, requirements.txt.
 - [ ] **Step 2 - Silver, Gold and dbt tests.** Five enriched Silver models, Gold UNION ALL model with match flags, dispute flag and status, schema tests, singular row-count test.
 - [ ] **Step 3 - Soda, DAG and documentation.** Soda configuration and checks for Bronze, Silver and Gold, the daily MWAA DAG, README, and the code summary in artifacts.
 
