@@ -1,0 +1,14 @@
+# Copy to ~/.dbt/profiles.yml. Credentials come from environment variables only.
+consolidated_claims:
+  target: dev
+  outputs:
+    dev:
+      type: redshift
+      host: "{{ env_var('REDSHIFT_HOST') }}"
+      port: "{{ env_var('REDSHIFT_PORT', '5439') | as_number }}"
+      user: "{{ env_var('REDSHIFT_USER') }}"
+      password: "{{ env_var('REDSHIFT_PASSWORD') }}"
+      dbname: "{{ env_var('REDSHIFT_DATABASE') }}"
+      schema: mkt_acs_dev
+      threads: 4
+      sslmode: require
