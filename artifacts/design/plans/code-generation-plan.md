@@ -8,9 +8,9 @@
 - Approach (Simple, minimal depth, full craftsmanship): ship the diagrams as standalone, renderable files in `code/docs/diagrams/` plus a small Python validator that checks the diagrams for syntax sanity and consistency with the spec (all five sources, all layers, all tools present). Build and Test instructions and Verify run the validator.
 
 ## Steps
-- [ ] **Step 1 - Foundation: diagram source files and project config.** Standalone pipeline and data-model Mermaid files, ASCII diagram, requirements.txt, .gitignore.
-- [ ] **Step 2 - Validator and tests.** `validate_diagrams.py` (bracket/subgraph balance, node-reference checks, required-component consistency checks) and its pytest tests.
-- [ ] **Step 3 - Documentation.** README (how to render/validate, mermaid.live and PNG export steps) and the unit summary in artifacts.
+- [x] **Step 1 - Foundation: diagram source files and project config.** Standalone pipeline and data-model Mermaid files, ASCII diagram, requirements.txt, .gitignore.
+- [x] **Step 2 - Validator and tests.** `validate_diagrams.py` (bracket/subgraph balance, node-reference checks, required-component consistency checks) and its pytest tests.
+- [x] **Step 3 - Documentation.** README (how to render/validate, mermaid.live and PNG export steps) and the unit summary in artifacts.
 
 ## Integrity checks (static, by reading)
 - Validator imports only the Python standard library; pytest is the only listed package.
