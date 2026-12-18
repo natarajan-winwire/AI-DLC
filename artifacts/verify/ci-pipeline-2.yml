@@ -1,0 +1,15 @@
+trigger: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.11'
+  - script: |
+      cd code
+      pip install -r requirements.txt pytest pytest-cov
+    displayName: Install dependencies
+  - script: |
+      cd code
+      pytest tests --junitxml=../artifacts/verify/test-results.xml --cov=tools --cov-report=xml:../artifacts/verify/coverage/coverage.xml --cov-report=json:../artifacts/verify/coverage/coverage.json --cov-report=html:../artifacts/verify/coverage
+    displayName: Run version 1 unit tests with coverage
